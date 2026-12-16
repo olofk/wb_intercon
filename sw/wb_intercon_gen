@@ -180,7 +180,7 @@ class WbIntercon:
         d = OrderedDict()
         self.slaves = OrderedDict()
         self.masters = OrderedDict()
-        config = configparser.SafeConfigParser()
+        config = configparser.ConfigParser() if sys.version_info[0] >= 3 else configparser.SafeConfigParser()
         config.read(config_file)
         for section in config.sections():
             type=section.split()[0]
